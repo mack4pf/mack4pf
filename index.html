@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Macpherson Iyeritufu | Premium Full Stack Engineer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #050505;
+            --bg-card: #0d0d0f;
+            --accent: #4f46e5;
+            /* Electric Indigo */
+            --accent-glow: rgba(79, 70, 229, 0.3);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --border-subtle: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .font-heading {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* --- UI Components --- */
+        .glass-nav {
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .premium-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .premium-card:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .premium-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at var(--x) var(--y), rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .premium-card:hover::after {
+            opacity: 1;
+        }
+
+        .indigo-glow {
+            text-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .btn-premium {
+            background: var(--accent);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-premium:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 25px var(--accent-glow);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border-subtle);
+            padding: 12px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--text-dim);
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            color: var(--text-dim);
+        }
+
+        /* --- Custom Sections --- */
+        .hero-gradient {
+            background: radial-gradient(circle at 50% -20%, var(--accent-glow) 0%, transparent 70%);
+        }
+
+        .experience-dot {
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        .experience-line {
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent), var(--border-subtle));
+            flex: 1;
+        }
+
+        /* --- Contact Modal --- */
+        #contact-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            width: 90%;
+            max-width: 450px;
+            border-radius: 24px;
+            padding: 40px;
+            animation: modalIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid var(--border-subtle);
+            transition: all 0.3s;
+            margin-bottom: 12px;
+        }
+
+        .contact-link:hover {
+            background: rgba(255, 255, 255, 0.03);
+            border-color: var(--accent);
+            transform: translateX(8px);
+        }
+
+        /* --- Utils --- */
+        .section-padding {
+            padding: 120px 0;
+        }
+
+        .magnetic {
+            transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="glass-nav fixed top-0 w-full z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold tracking-tight">MACK<span class="text-indigo-500">4PF</span></a>
+            <nav class="hidden md:flex items-center gap-10">
+                <a href="#experience"
+                    class="text-sm font-medium text-text-dim hover:text-white transition">Experience</a>
+                <a href="#expertise" class="text-sm font-medium text-text-dim hover:text-white transition">Expertise</a>
+                <a href="macphersonresume.pdf" download
+                    class="text-sm font-medium text-text-dim hover:text-white transition flex items-center gap-2">
+                    <i class="fas fa-download text-xs"></i> CV
+                </a>
+                <button onclick="openContact()" class="btn-premium py-2 text-sm">Let's Talk</button>
+            </nav>
+            <button class="md:hidden text-2xl"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="min-h-screen flex items-center relative hero-gradient pt-20">
+            <div class="max-w-7xl mx-auto px-6 w-full grid lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal-left">
+                    <div
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-indigo-500/20 bg-indigo-500/5 text-indigo-400 text-xs font-bold uppercase tracking-widest mb-6">
+                        <span class="relative flex h-2 w-2">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
+                        </span>
+                        Available for High-Impact Projects
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-bold mb-8 leading-[1.1]">
+                        Building and Architecting <span class="indigo-glow">Intelligent</span> Systems.
+                    </h1>
+                    <p class="text-lg md:text-xl text-text-dim mb-10 max-w-xl">
+                        Full Stack Engineer specializing in algorithmic trading bots, AI integration, web development,
+                        automations for businesses and
+                        high-concurrency architecture.
+                        Building Web solutions, web apps , mobile application ETC
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="openContact()" class="btn-premium text-lg">Send Message</button>
+                        <a href="macphersonresume.pdf" download class="btn-outline text-lg">View Resume</a>
+                    </div>
+                </div>
+                <div class="reveal-right">
+                    <div class="relative group">
+                        <div
+                            class="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-1000">
+                        </div>
+                        <img src="myprofile.jpg" alt="Profile"
+                            class="relative rounded-2xl grayscale hover:grayscale-0 transition duration-500 w-full max-w-md mx-auto aspect-square object-cover shadow-2xl" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience & Narrative -->
+        <section id="experience" class="section-padding bg-[#08080a]">
+            <div class="max-w-4xl mx-auto px-6">
+                <div class="text-center mb-20 reveal">
+                    <h2 class="text-4xl font-bold mb-4">Elite Experience</h2>
+                    <p class="text-text-dim">A history of solving complex problems and finding alternative paths to
+                        success.</p>
+                </div>
+
+                <div class="space-y-24">
+                    <!-- Niels Academy -->
+                    <div class="flex gap-8 md:gap-12 reveal">
+                        <div class="flex flex-col items-center">
+                            <div class="experience-dot mt-2"></div>
+                            <div class="experience-line"></div>
+                        </div>
+                        <div class="flex-1 pb-12">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-white">Niels Academy</h3>
+                                    <p class="text-indigo-400 font-medium">Senior Backend Engineer (Algorithmic Trading)
+                                    </p>
+                                </div>
+                                <span class="text-sm text-text-dim">Sep 2025 - Present</span>
+                            </div>
+                            <p class="text-text-dim mb-6 italic">
+                                "As a natural problem solver, I was brought in to architect the core engine for
+                                proprietary trading strategies that required absolute precision and zero-latency
+                                execution."
+                            </p>
+                            <ul class="space-y-4 text-text-dim">
+                                <li class="flex gap-3">
+                                    <i class="fas fa-check-circle text-indigo-500 mt-1"></i>
+                                    <span>Built high-performance trading bots using Node.js for strategy logic and
+                                        Python for automated broker execution.</span>
+                                </li>
+                                <li class="flex gap-3">
+                                    <i class="fas fa-check-circle text-indigo-500 mt-1"></i>
+                                    <span>Spearheaded remote-first infrastructure deployment, ensuring 99.9% uptime for
+                                        live trading environments.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Gold AI Mento -->
+                    <div class="flex gap-8 md:gap-12 reveal">
+                        <div class="flex flex-col items-center">
+                            <div class="experience-dot mt-2"></div>
+                            <div class="experience-line"></div>
+                        </div>
+                        <div class="flex-1 pb-12">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-white">Gold AI Mento</h3>
+                                    <p class="text-indigo-400 font-medium">System Architect & Founder</p>
+                                </div>
+                                <span class="text-sm text-text-dim">2025</span>
+                            </div>
+                            <div class="mb-6 p-6 bg-white/5 rounded-2xl border border-white/5">
+                                <p class="text-xs uppercase font-bold text-indigo-400 mb-2">The Challenge</p>
+                                <p class="text-white mb-4">Ingesting real-time market data without bottlenecking the AI
+                                    signal analyzer.</p>
+                                <p class="text-xs uppercase font-bold text-green-400 mb-2">The Pro-Active Solution</p>
+                                <p class="text-text-dim">Instead of traditional polling, I researched and implemented a
+                                    custom MongoDB aggregation pipeline paired with Node.js event-driven workers. This
+                                    reduced latency by 40% and resulted in 5 premium subscribers within the first month.
+                                </p>
+                            </div>
+                            <a href="https://t.me/Mack_4pf" target="_blank"
+                                class="text-sm font-bold text-white hover:text-indigo-400 transition underline underline-offset-8">VIEW
+                                CORE_SYSTEM -></a>
+                        </div>
+                    </div>
+
+                    <!-- Seat Vault -->
+                    <div class="flex gap-8 md:gap-12 reveal">
+                        <div class="flex flex-col items-center">
+                            <div class="experience-dot mt-2"></div>
+                            <div class="experience-line"></div>
+                        </div>
+                        <div class="flex-1 pb-12">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-white">Seat Vault</h3>
+                                    <p class="text-indigo-400 font-medium">Full Stack Lead (Next.js / TypeScript)</p>
+                                </div>
+                                <span class="text-sm text-text-dim">2025</span>
+                            </div>
+                            <div class="mb-6 p-6 bg-white/5 rounded-2xl border border-white/5">
+                                <p class="text-xs uppercase font-bold text-indigo-400 mb-2">The Challenge</p>
+                                <p class="text-white mb-4">Handling high-concurrency traffic during flash ticket sales
+                                    on the secondary market.</p>
+                                <p class="text-xs uppercase font-bold text-green-400 mb-2">The Pro-Active Solution</p>
+                                <p class="text-text-dim">Faced with potential server crashes, I pivoted the architecture
+                                    to Next.js Edge Functions and TypeScript-defined interfaces to ensure type safety
+                                    and high-speed delivery. The result is a rock-solid marketplace ready for scale.</p>
+                            </div>
+                            <a href="https://seat-vault.web.app/" target="_blank"
+                                class="text-sm font-bold text-white hover:text-indigo-400 transition underline underline-offset-8">VIEW
+                                PROJECT -></a>
+                        </div>
+                    </div>
+
+                    <!-- FX Copilot Pro -->
+                    <div class="flex gap-8 md:gap-12 reveal">
+                        <div class="flex flex-col items-center">
+                            <div class="experience-dot mt-2"></div>
+                            <div class="experience-line"></div>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-white">FX Copilot Pro</h3>
+                                    <p class="text-indigo-400 font-medium">Lead Developer (Firebase / AI)</p>
+                                </div>
+                                <span class="text-sm text-text-dim">2025</span>
+                            </div>
+                            <div class="mb-6 p-6 bg-white/5 rounded-2xl border border-white/5">
+                                <p class="text-xs uppercase font-bold text-indigo-400 mb-2">The Challenge</p>
+                                <p class="text-white mb-4">Complex multi-path querying in Firebase for real-time chart
+                                    analysis.</p>
+                                <p class="text-xs uppercase font-bold text-green-400 mb-2">The Pro-Active Solution</p>
+                                <p class="text-text-dim">When standard NoSQL queries failed to deliver the required
+                                    throughput, I didn't settle for "good enough." I researched and implemented an
+                                    advanced data normalization and indexing strategy that optimized real-time chart
+                                    scanning, enabling instantaneous market analysis across multiple pairs.</p>
+                            </div>
+                            <a href="https://fx-copilot-pro.vercel.app/" target="_blank"
+                                class="text-sm font-bold text-white hover:text-indigo-400 transition underline underline-offset-8">VIEW
+                                PROJECT -></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Expertise -->
+        <section id="expertise" class="section-padding relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div class="reveal-left">
+                        <h2 class="text-4xl font-bold mb-8">Technical Mastery</h2>
+                        <p class="text-text-dim mb-12">My toolkit is built on solving problems, not just following
+                            tutorials. I adapt to whatever technology solves the puzzle best.</p>
+
+                        <div class="grid grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="font-bold text-white mb-4">Engineering</h4>
+                                <ul class="space-y-2 text-sm text-text-dim">
+                                    <li>Node.js / Express</li>
+                                    <li>Python (Automation)</li>
+                                    <li>TypeScript / Next.js</li>
+                                    <li>React Ecosystem</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white mb-4">Infrastructure</h4>
+                                <ul class="space-y-2 text-sm text-text-dim">
+                                    <li>Firebase / Firestore</li>
+                                    <li>MongoDB / SQL</li>
+                                    <li>Algorithmic Strategy</li>
+                                    <li>AI API Integration</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 reveal-right">
+                        <div
+                            class="premium-card p-8 aspect-square flex flex-col justify-center items-center text-center">
+                            <i class="fas fa-microchip text-4xl text-indigo-500 mb-4"></i>
+                            <p class="font-bold">Algorithmic Trading</p>
+                        </div>
+                        <div
+                            class="premium-card p-8 aspect-square flex flex-col justify-center items-center text-center mt-8">
+                            <i class="fas fa-brain text-4xl text-purple-500 mb-4"></i>
+                            <p class="font-bold">AI Data Analysis</p>
+                        </div>
+                        <div
+                            class="premium-card p-8 aspect-square flex flex-col justify-center items-center text-center -mt-8">
+                            <i class="fas fa-bolt text-4xl text-yellow-500 mb-4"></i>
+                            <p class="font-bold">Low Latency Focus</p>
+                        </div>
+                        <div
+                            class="premium-card p-8 aspect-square flex flex-col justify-center items-center text-center">
+                            <i class="fas fa-shield-alt text-4xl text-green-500 mb-4"></i>
+                            <p class="font-bold">Secure Architecture</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer / CTA -->
+        <footer class="bg-black pt-20 pb-10 border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-10 mb-20">
+                    <div>
+                        <h2 class="text-4xl font-bold mb-2">Ready to Build?</h2>
+                        <p class="text-text-dim text-lg">Let's discuss how my problem-solving skills can help your team.
+                        </p>
+                    </div>
+                    <button onclick="openContact()" class="btn-premium py-4 px-10 text-xl">Establish Connection</button>
+                </div>
+                <div
+                    class="flex flex-col md:flex-row justify-between items-center pt-10 border-t border-white/5 text-xs text-text-dim font-medium tracking-widest uppercase">
+                    <p>© 2025 Macpherson Iyeritufu. All rights reserved.</p>
+                    <div class="flex gap-8 mt-4 md:mt-0">
+                        <a href="https://github.com/Mack4pf" target="_blank"
+                            class="hover:text-white transition">GitHub</a>
+                        <a href="https://t.me/Mack_4pf" target="_blank" class="hover:text-white transition">Telegram</a>
+                        <a href="mailto:mackiyeritufu@gmail.com" class="hover:text-white transition">Email</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Contact Modal -->
+    <div id="contact-modal" onclick="closeContact()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <h3 class="text-2xl font-bold mb-2">Establish Connection</h3>
+            <p class="text-text-dim text-sm mb-8">Choose your preferred protocol to start the conversation.</p>
+
+            <a href="https://wa.me/2349047421943" target="_blank" class="contact-link">
+                <div class="w-12 h-12 bg-green-500/10 rounded-xl flex items-center justify-center text-green-500">
+                    <i class="fab fa-whatsapp text-2xl"></i>
+                </div>
+                <div>
+                    <p class="font-bold">WhatsApp</p>
+                    <p class="text-xs text-text-dim">+234 904 742 1943</p>
+                </div>
+            </a>
+
+            <a href="https://t.me/Mack_4pf" target="_blank" class="contact-link">
+                <div class="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center text-blue-500">
+                    <i class="fab fa-telegram text-2xl"></i>
+                </div>
+                <div>
+                    <p class="font-bold">Telegram</p>
+                    <p class="text-xs text-text-dim">@Mack_4pf</p>
+                </div>
+            </a>
+
+            <a href="mailto:mackiyeritufu@gmail.com" class="contact-link">
+                <div class="w-12 h-12 bg-red-500/10 rounded-xl flex items-center justify-center text-red-500">
+                    <i class="fas fa-envelope text-2xl"></i>
+                </div>
+                <div>
+                    <p class="font-bold">Email</p>
+                    <p class="text-xs text-text-dim">mackiyeritufu@gmail.com</p>
+                </div>
+            </a>
+
+            <button onclick="closeContact()"
+                class="w-full mt-4 py-3 text-sm font-bold text-text-dim hover:text-white transition">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // --- Initialization ---
+        ScrollReveal().reveal('.reveal', { delay: 200, distance: '50px', origin: 'bottom', opacity: 0 });
+        ScrollReveal().reveal('.reveal-left', { delay: 300, distance: '50px', origin: 'left', opacity: 0 });
+        ScrollReveal().reveal('.reveal-right', { delay: 300, distance: '50px', origin: 'right', opacity: 0 });
+
+        // --- Card Hover Light Effect ---
+        const cards = document.querySelectorAll('.premium-card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--x', `${x}px`);
+                card.style.setProperty('--y', `${y}px`);
+            });
+        });
+
+        // --- Magnetic Effect (Simple) ---
+        const magnetics = document.querySelectorAll('.magnetic');
+        magnetics.forEach(btn => {
+            btn.addEventListener('mousemove', e => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+            });
+            btn.addEventListener('mouseleave', () => btn.style.transform = '');
+        });
+
+        // --- Contact Modal ---
+        function openContact() { document.getElementById('contact-modal').style.display = 'flex'; }
+        function closeContact() { document.getElementById('contact-modal').style.display = 'none'; }
+
+        // --- Mouse Glow ---
+        const glow = document.createElement('div');
+        glow.style.cssText = 'position:fixed; width:400px; height:400px; background:radial-gradient(circle, rgba(79,70,229,0.05) 0%, transparent 70%); pointer-events:none; z-index:1; transform:translate(-50%, -50%);';
+        document.body.appendChild(glow);
+        window.addEventListener('mousemove', e => {
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        });
+
+    </script>
+</body>
+
+</html>
