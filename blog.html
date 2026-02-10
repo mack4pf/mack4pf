@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Development & Software Engineering Blog | Mack Iyeritufu</title>
+    <meta name="description"
+        content="Read the latest insights on web development, software engineering, and digital growth in Nigeria by Mack Iyeritufu.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Canonical Tag -->
+    <link rel="canonical" href="https://mack4pf.github.io/blog.html" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mack4pf.github.io/blog.html">
+    <meta property="og:title" content="Web Development & Engineering Blog | Mack Iyeritufu">
+    <meta property="og:description"
+        content="Insights on building high-performance websites, algorithmic trading systems, and the digital economy in Nigeria.">
+    <meta property="og:image" content="https://mack4pf.github.io/assets/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://mack4pf.github.io/blog.html">
+    <meta property="twitter:title" content="Engineering Blog | Mack Iyeritufu">
+    <meta property="twitter:description"
+        content="Insights on building high-performance websites and the digital economy in Nigeria.">
+    <meta property="twitter:image" content="https://mack4pf.github.io/assets/og-image.jpg">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Mack Iyeritufu",
+      "jobTitle": "Software Engineer",
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "Delta State",
+        "addressCountry": "Nigeria"
+      },
+      "url": "https://mack4pf.github.io/",
+      "sameAs": [
+        "https://twitter.com/cypcona",
+        "https://github.com/mack4pf",
+        "https://dev.to/mack4pf"
+      ]
+    }
+    </script>
+    <style>
+        :root {
+            --bg-deep: #050505;
+            --bg-card: #0d0d0f;
+            --accent: #4f46e5;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --border-subtle: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .glass-nav {
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .premium-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            transition: all 0.4s;
+        }
+
+        .premium-card:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .btn-premium {
+            background: var(--accent);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        /* --- Premium Mobile Menu --- */
+        #mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            background: rgba(10, 10, 12, 0.98);
+            backdrop-filter: blur(20px);
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        #mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .mobile-link {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        #mobile-menu.active .mobile-link {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 35;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s;
+        }
+
+        .menu-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="glass-nav fixed top-0 w-full z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <a href="index.html" class="text-xl font-bold tracking-tight">MACK<span
+                    class="text-indigo-500">4PF</span></a>
+            <nav class="hidden md:flex items-center gap-10">
+                <a href="index.html" class="text-sm font-medium text-text-dim hover:text-white transition">Home</a>
+                <a href="services.html"
+                    class="text-sm font-medium text-text-dim hover:text-white transition">Services</a>
+                <a href="projects.html"
+                    class="text-sm font-medium text-text-dim hover:text-white transition">Projects</a>
+                <a href="blog.html" class="text-sm font-medium text-white transition">Blog</a>
+            </nav>
+
+            <!-- Mobile Menu Toggle -->
+            <button onclick="toggleMobileMenu()" class="md:hidden text-white text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="fixed top-0 right-0 h-full w-[85%] md:w-[400px] z-50 flex flex-col p-10 text-left">
+            <div class="flex justify-between items-center mb-16">
+                <span class="text-xl font-bold">MENU</span>
+                <button onclick="toggleMobileMenu()" class="text-white text-3xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <nav class="flex flex-col gap-8">
+                <a href="index.html" class="mobile-link text-4xl font-bold text-text-dim hover:text-white transition"
+                    style="transition-delay: 0.1s;">Home</a>
+                <a href="services.html" class="mobile-link text-4xl font-bold text-text-dim hover:text-white transition"
+                    style="transition-delay: 0.2s;">Services</a>
+                <a href="projects.html" class="mobile-link text-4xl font-bold text-text-dim hover:text-white transition"
+                    style="transition-delay: 0.3s;">Projects</a>
+                <a href="blog.html" class="mobile-link text-4xl font-bold text-white hover:text-indigo-500 transition"
+                    style="transition-delay: 0.4s;">Blog</a>
+            </nav>
+
+            <div class="mt-auto pt-10 border-t border-white/5 mobile-link text-text-dim"
+                style="transition-delay: 0.5s;">
+                <p class="text-xs uppercase tracking-widest mb-6">Let's Connect</p>
+                <div class="flex gap-6">
+                    <a href="https://wa.me/2349047421943" target="_blank"
+                        class="text-2xl hover:text-green-500 transition"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://t.me/Mack_4pf" target="_blank" class="text-2xl hover:text-blue-500 transition"><i
+                            class="fab fa-telegram"></i></a>
+                    <a href="https://github.com/mack4pf" target="_blank" class="text-2xl hover:text-white transition"><i
+                            class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+        <div id="menu-overlay" class="menu-overlay" onclick="toggleMobileMenu()"></div>
+    </header>
+
+    <main class="pt-32">
+        <section class="section-padding">
+            <div class="max-w-4xl mx-auto px-6">
+                <h1 class="text-5xl font-bold mb-16 text-center">Web Development & <span
+                        class="text-indigo-500">Software Engineering</span> Blog</h1>
+
+                <div class="space-y-8">
+                    <a href="blog/how-to-build-a-website-for-business-nigeria.html"
+                        class="block premium-card p-8 reveal">
+                        <p class="text-indigo-400 text-sm font-bold uppercase mb-2">Business</p>
+                        <h2 class="text-2xl font-bold mb-4">How to Build a Website for Your Business in Nigeria</h2>
+                        <p class="text-text-dim mb-4">Learn the essential steps to creating a professional online
+                            presence that grows your business in the Nigerian market.</p>
+                        <span class="text-white font-bold inline-flex items-center gap-2">Read More <i
+                                class="fas fa-arrow-right text-xs"></i></span>
+                    </a>
+
+                    <a href="blog/best-web-developer-nigeria.html" class="block premium-card p-8 reveal">
+                        <p class="text-purple-400 text-sm font-bold uppercase mb-2">Guide</p>
+                        <h2 class="text-2xl font-bold mb-4">Best Web Developer in Nigeria for Business Websites</h2>
+                        <p class="text-text-dim mb-4">What makes a great web developer? Explore why choosing the right
+                            partner is critical for your professional website.</p>
+                        <span class="text-white font-bold inline-flex items-center gap-2">Read More <i
+                                class="fas fa-arrow-right text-xs"></i></span>
+                    </a>
+
+                    <a href="blog/web-developer-warri-delta-state.html" class="block premium-card p-8 reveal">
+                        <p class="text-green-400 text-sm font-bold uppercase mb-2">Local SEO</p>
+                        <h2 class="text-2xl font-bold mb-4">Web Developer in Warri, Delta State</h2>
+                        <p class="text-text-dim mb-4">Dominate local search results. Why hiring a web developer in Warri
+                            gives your Delta State business a competitive edge.</p>
+                        <span class="text-white font-bold inline-flex items-center gap-2">Read More <i
+                                class="fas fa-arrow-right text-xs"></i></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-black py-20 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p class="text-text-dim uppercase tracking-widest text-xs">© 2025 Macpherson Iyeritufu. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        ScrollReveal().reveal('.reveal', { delay: 200, distance: '50px', origin: 'bottom', opacity: 0 });
+
+        // --- Mobile Menu Toggle ---
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('active');
+            document.getElementById('menu-overlay').classList.toggle('active');
+            if (document.getElementById('mobile-menu').classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+
+</html>

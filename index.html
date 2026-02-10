@@ -4,13 +4,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Macpherson Iyeritufu | Premium Full Stack Engineer</title>
+    <title>Software Engineer in Nigeria | Web Developer in Delta State &amp; Warri – Mack Iyeritufu</title>
+    <meta name="description"
+        content="Software engineer in Nigeria specializing in business websites and web apps. Professional web developer in Delta State and Warri. Hire a reliable software developer today.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/scrollreveal"></script>
     <link
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
+
+    <!-- Canonical Tag -->
+    <link rel="canonical" href="https://mack4pf.github.io/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mack4pf.github.io/">
+    <meta property="og:title" content="Software Engineer in Nigeria | Web Developer in Delta State & Warri">
+    <meta property="og:description"
+        content="Premium software engineering and web development services in Nigeria. Specializing in high-performance web apps and algorithmic trading systems.">
+    <meta property="og:image" content="https://mack4pf.github.io/assets/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://mack4pf.github.io/">
+    <meta property="twitter:title" content="Software Engineer in Nigeria | Web Developer in Delta State">
+    <meta property="twitter:description"
+        content="Premium software engineering and web development services in Nigeria. Specializing in high-performance web apps.">
+    <meta property="twitter:image" content="https://mack4pf.github.io/assets/og-image.jpg">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Mack Iyeritufu",
+      "jobTitle": "Software Engineer",
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "Delta State",
+        "addressCountry": "Nigeria"
+      },
+      "url": "https://mack4pf.github.io/",
+      "sameAs": [
+        "https://twitter.com/cypcona",
+        "https://github.com/mack4pf",
+        "https://dev.to/mack4pf"
+      ]
+    }
+    </script>
     <style>
         :root {
             --bg-deep: #050505;
@@ -199,6 +239,48 @@
             transform: translateX(8px);
         }
 
+        /* --- Premium Mobile Menu --- */
+        #mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            background: #050507;
+            /* Solid ultra-dark background */
+            border-left: 1px solid rgba(79, 70, 229, 0.3);
+            /* Indigo accent border */
+            box-shadow: -10px 0 50px rgba(0, 0, 0, 0.5);
+        }
+
+        #mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .mobile-link {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        #mobile-menu.active .mobile-link {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 35;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s;
+        }
+
+        .menu-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
         /* --- Utils --- */
         .section-padding {
             padding: 120px 0;
@@ -215,19 +297,67 @@
     <!-- Header -->
     <header class="glass-nav fixed top-0 w-full z-50">
         <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
-            <a href="#" class="text-xl font-bold tracking-tight">MACK<span class="text-indigo-500">4PF</span></a>
+            <a href="index.html" class="text-xl font-bold tracking-tight">MACK<span
+                    class="text-indigo-500">4PF</span></a>
             <nav class="hidden md:flex items-center gap-10">
-                <a href="#experience"
-                    class="text-sm font-medium text-text-dim hover:text-white transition">Experience</a>
-                <a href="#expertise" class="text-sm font-medium text-text-dim hover:text-white transition">Expertise</a>
-                <a href="macphersonresume.pdf" download
+                <a href="index.html" class="text-sm font-medium text-white transition">Home</a>
+                <a href="services.html"
+                    class="text-sm font-medium text-text-dim hover:text-white transition">Services</a>
+                <a href="projects.html"
+                    class="text-sm font-medium text-text-dim hover:text-white transition">Projects</a>
+                <a href="blog.html" class="text-sm font-medium text-text-dim hover:text-white transition">Blog</a>
+                <a href="assets/macphersonresume.pdf" download
                     class="text-sm font-medium text-text-dim hover:text-white transition flex items-center gap-2">
                     <i class="fas fa-download text-xs"></i> CV
                 </a>
                 <button onclick="openContact()" class="btn-premium py-2 text-sm">Let's Talk</button>
             </nav>
-            <button class="md:hidden text-2xl"><i class="fas fa-bars"></i></button>
+
+            <!-- Mobile Menu Toggle -->
+            <button onclick="toggleMobileMenu()" class="md:hidden text-white text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
         </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="fixed top-0 right-0 h-full w-[85%] md:w-[400px] z-50 flex flex-col p-10">
+            <div class="flex justify-between items-center mb-16">
+                <span class="text-xl font-bold">MENU</span>
+                <button onclick="toggleMobileMenu()" class="text-white text-3xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <nav class="flex flex-col gap-8">
+                <a href="index.html" class="mobile-link text-4xl font-bold text-white hover:text-indigo-500 transition"
+                    style="transition-delay: 0.1s;">Home</a>
+                <a href="services.html" class="mobile-link text-4xl font-bold text-text-dim hover:text-white transition"
+                    style="transition-delay: 0.2s;">Services</a>
+                <a href="projects.html" class="mobile-link text-4xl font-bold text-text-dim hover:text-white transition"
+                    style="transition-delay: 0.3s;">Projects</a>
+                <a href="blog.html" class="mobile-link text-4xl font-bold text-text-dim hover:text-white transition"
+                    style="transition-delay: 0.4s;">Blog</a>
+                <a href="assets/macphersonresume.pdf" download
+                    class="mobile-link text-xl text-text-dim hover:text-white transition mt-4"
+                    style="transition-delay: 0.5s;">
+                    <i class="fas fa-download mr-2 text-sm"></i> Download CV
+                </a>
+            </nav>
+
+            <div class="mt-auto pt-10 border-t border-white/5 mobile-link text-text-dim"
+                style="transition-delay: 0.6s;">
+                <p class="text-xs uppercase tracking-widest mb-6">Let's Connect</p>
+                <div class="flex gap-6">
+                    <a href="https://wa.me/2349047421943" target="_blank"
+                        class="text-2xl hover:text-green-500 transition"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://t.me/Mack_4pf" target="_blank" class="text-2xl hover:text-blue-500 transition"><i
+                            class="fab fa-telegram"></i></a>
+                    <a href="https://github.com/mack4pf" target="_blank" class="text-2xl hover:text-white transition"><i
+                            class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+        <div id="menu-overlay" class="menu-overlay" onclick="toggleMobileMenu()"></div>
     </header>
 
     <main>
@@ -245,17 +375,16 @@
                         Available for High-Impact Projects
                     </div>
                     <h1 class="text-5xl md:text-7xl font-bold mb-8 leading-[1.1]">
-                        Building and Architecting <span class="indigo-glow">Intelligent</span> Systems.
+                        Software Engineer in <span class="indigo-glow">Nigeria</span>.
                     </h1>
                     <p class="text-lg md:text-xl text-text-dim mb-10 max-w-xl">
-                        Full Stack Engineer specializing in algorithmic trading bots, AI integration, web development,
-                        automations for businesses and
-                        high-concurrency architecture.
-                        Building Web solutions, web apps , mobile application ETC
+                        I am Mack Iyeritufu, a professional software engineer and web developer based in Delta State,
+                        Nigeria. I build fast, secure, and modern websites and web applications for businesses,
+                        startups, and individuals.
                     </p>
                     <div class="flex flex-wrap gap-4">
-                        <button onclick="openContact()" class="btn-premium text-lg">Send Message</button>
-                        <a href="macphersonresume.pdf" download class="btn-outline text-lg">View Resume</a>
+                        <button onclick="openContact()" class="btn-premium text-lg">Hire a Software Developer</button>
+                        <a href="assets/macphersonresume.pdf" download class="btn-outline text-lg">View Resume</a>
                     </div>
                 </div>
                 <div class="reveal-right">
@@ -263,8 +392,60 @@
                         <div
                             class="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-1000">
                         </div>
-                        <img src="myprofile.jpg" alt="Profile"
+                        <img src="assets/images/myprofile.jpg"
+                            alt="Mack Iyeritufu software engineer in Delta State Nigeria"
                             class="relative rounded-2xl grayscale hover:grayscale-0 transition duration-500 w-full max-w-md mx-auto aspect-square object-cover shadow-2xl" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEO Content Section -->
+        <section class="section-padding bg-black border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12">
+                <div class="reveal">
+                    <h2 class="text-4xl font-bold mb-6">Web Developer in Delta State & Warri</h2>
+                    <p class="text-text-dim text-lg mb-6">
+                        If you are looking for a trusted web developer in Warri or anywhere in Delta State,
+                        I help businesses build professional websites that attract customers and increase
+                        online credibility.
+                    </p>
+                    <h2 class="text-2xl font-bold mb-4">Services I Offer</h2>
+                    <ul class="space-y-4 text-text-dim">
+                        <li class="flex gap-3">
+                            <i class="fas fa-check-circle text-indigo-500 mt-1"></i>
+                            <span>Full Stack Web & Mobile (React Native)</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <i class="fas fa-check-circle text-indigo-500 mt-1"></i>
+                            <span>AI Workflows & Customer Support Automation</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <i class="fas fa-check-circle text-indigo-500 mt-1"></i>
+                            <span>Secure Fintech & Payment Integrations</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <i class="fas fa-check-circle text-indigo-500 mt-1"></i>
+                            <span>Custom Algorithmic Trading Bots</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <i class="fas fa-check-circle text-indigo-500 mt-1"></i>
+                            <span>Startup Tech Partner & MVP Development</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="reveal">
+                    <h2 class="text-2xl font-bold mb-6">I am the Solution for Your Business</h2>
+                    <p class="text-text-dim text-lg mb-8">
+                        Need a professional software developer in Nigeria? I am available for freelance,
+                        remote, and contract work. I help turn your app or business idea into reality.
+                    </p>
+                    <div class="premium-card p-8">
+                        <h4 class="text-xl font-bold mb-4">Advanced Technical Depth</h4>
+                        <p class="text-sm text-text-dim">
+                            From secure payment gateways (Paystack, Flutterwave) to strategy-based trading bots, I
+                            deliver elite engineering solutions.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -558,6 +739,17 @@
             });
             btn.addEventListener('mouseleave', () => btn.style.transform = '');
         });
+
+        // --- Mobile Menu Toggle ---
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('active');
+            document.getElementById('menu-overlay').classList.toggle('active');
+            if (document.getElementById('mobile-menu').classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        }
 
         // --- Contact Modal ---
         function openContact() { document.getElementById('contact-modal').style.display = 'flex'; }

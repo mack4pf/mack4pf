@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mack4pf.github.io/sitemap.xml

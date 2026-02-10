@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects | Software Engineering Showcase | Mack Iyeritufu</title>
+    <meta name="description"
+        content="Explore my portfolio of software engineering projects, including SMM panels, algorithmic trading bots, and full-stack web applications.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Canonical Tag -->
+    <link rel="canonical" href="https://mack4pf.github.io/projects.html" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mack4pf.github.io/projects.html">
+    <meta property="og:title" content="Software Engineering Portfolio | Algorithmic Trading & Web Apps">
+    <meta property="og:description"
+        content="Showcase of high-performance software projects, from trading bots to scalable web applications. Built for the modern digital economy.">
+    <meta property="og:image" content="https://mack4pf.github.io/assets/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://mack4pf.github.io/projects.html">
+    <meta property="twitter:title" content="Engineering Portfolio | Mack Iyeritufu">
+    <meta property="twitter:description"
+        content="Showcase of high-performance software projects, from trading bots to scalable web applications.">
+    <meta property="twitter:image" content="https://mack4pf.github.io/assets/og-image.jpg">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "Software Engineering Projects",
+      "description": "A collection of software engineering projects including trading systems and web applications.",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "Cypcona SMM Panel",
+            "description": "Automated social media marketing platform."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "Equinox Edges Trading Bot",
+            "description": "Python/MQL5 based algorithmic trading system."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "CreativeWork",
+            "name": "Niels Academy Core Engine",
+            "description": "Zero-latency proprietary trading infrastructure."
+          }
+        }
+      ]
+    }
+    </script>
+    <style>
+        :root {
+            --bg-deep: #050505;
+            --bg-card: #0d0d0f;
+            --accent: #4f46e5;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --border-subtle: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .glass-nav {
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .premium-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .premium-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            filter: grayscale(1);
+            transition: 0.5s;
+        }
+
+        .premium-card:hover .project-image {
+            filter: grayscale(0);
+            transform: scale(1.05);
+        }
+
+        .btn-premium {
+            background: var(--accent);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-premium:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(79, 70, 229, 0.4);
+        }
+
+        .section-padding {
+            padding: 120px 0;
+        }
+
+        /* --- Premium Mobile Menu --- */
+        #mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            background: rgba(10, 10, 12, 0.98);
+            backdrop-filter: blur(20px);
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        #mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .mobile-link {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        #mobile-menu.active .mobile-link {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 35;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s;
+        }
+
+        .menu-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .embed-container {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            background: #1a1a1a;
+            border-bottom: 1px solid var(--border-subtle);
+            overflow: hidden;
+        }
+
+        .embed-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(0.5) contrast(1.1);
+            transition: 0.5s;
+            pointer-events: none;
+        }
+
+        .premium-card:hover .embed-container iframe {
+            filter: grayscale(0);
+            pointer-events: auto;
+        }
+
+        .device-dots {
+            position: absolute;
+            top: 12px;
+            left: 15px;
+            display: flex;
+            gap: 6px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .dot-r {
+            background: #ff5f56;
+        }
+
+        .dot-y {
+            background: #ffbd2e;
+        }
+
+        .dot-g {
+            background: #27c93f;
+        }
+
+        .challenge-box {
+            background: rgba(79, 70, 229, 0.05);
+            border-left: 2px solid var(--accent);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 12px 12px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="glass-nav fixed top-0 w-full z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <a href="index.html" class="text-xl font-bold tracking-tight">MACK<span
+                    class="text-indigo-500">4PF</span></a>
+            <nav class="hidden md:flex items-center gap-10">
+                <a href="index.html" class="text-sm font-medium text-text-dim hover:text-white transition">Home</a>
+                <a href="services.html"
+                    class="text-sm font-medium text-text-dim hover:text-white transition">Services</a>
+                <a href="projects.html" class="text-sm font-medium text-white transition">Projects</a>
+                <a href="blog.html" class="text-sm font-medium text-text-dim hover:text-white transition">Blog</a>
+                <button onclick="openContact()" class="btn-premium py-2 text-sm">Let's Talk</button>
+            </nav>
+
+            <button onclick="openContact()" class="btn-premium py-2 text-sm">Let's Talk</button>
+            </nav>
+
+            <!-- Mobile Menu Toggle -->
+            <button onclick="toggleMobileMenu()" class="md:hidden text-white text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="fixed top-0 right-0 h-full w-[85%] md:w-[400px] z-50 flex flex-col p-10">
+            <div class="flex justify-between items-center mb-16">
+                <span class="text-xl font-bold">MENU</span>
+                <button onclick="toggleMobileMenu()" class="text-white text-3xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <nav class="flex flex-col gap-8">
+                <a href="index.html" class="mobile-link text-4xl font-bold text-text-dim hover:text-white transition"
+                    style="transition-delay: 0.1s;">Home</a>
+                <a href="services.html" class="mobile-link text-4xl font-bold text-text-dim hover:text-white transition"
+                    style="transition-delay: 0.2s;">Services</a>
+                <a href="projects.html"
+                    class="mobile-link text-4xl font-bold text-white hover:text-indigo-500 transition"
+                    style="transition-delay: 0.3s;">Projects</a>
+                <a href="blog.html" class="mobile-link text-4xl font-bold text-text-dim hover:text-white transition"
+                    style="transition-delay: 0.4s;">Blog</a>
+            </nav>
+
+            <div class="mt-auto pt-10 border-t border-white/5 mobile-link text-text-dim"
+                style="transition-delay: 0.5s;">
+                <p class="text-xs uppercase tracking-widest mb-6">Let's Connect</p>
+                <div class="flex gap-6">
+                    <a href="https://wa.me/2349047421943" target="_blank"
+                        class="text-2xl hover:text-green-500 transition"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://t.me/Mack_4pf" target="_blank" class="text-2xl hover:text-blue-500 transition"><i
+                            class="fab fa-telegram"></i></a>
+                    <a href="https://github.com/mack4pf" target="_blank" class="text-2xl hover:text-white transition"><i
+                            class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+        <div id="menu-overlay" class="menu-overlay" onclick="toggleMobileMenu()"></div>
+    </header>
+
+    <main class="pt-32">
+        <section class="section-padding">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-20">
+                    <h1 class="text-5xl md:text-7xl font-bold mb-6">Built to <span
+                            class="text-indigo-500">Perform</span>.</h1>
+                    <p class="text-xl text-text-dim max-w-2xl mx-auto">A showcase of technical excellence, from
+                        automated trading systems to high-traffic web applications.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- SMM Panel -->
+                    <div class="premium-card reveal">
+                        <div class="embed-container">
+                            <div class="device-dots">
+                                <div class="dot dot-r"></div>
+                                <div class="dot dot-y"></div>
+                                <div class="dot dot-g"></div>
+                            </div>
+                            <iframe src="https://cypconasmm.web.app/" title="Cypcona SMM Panel Preview"></iframe>
+                        </div>
+                        <div class="p-8">
+                            <h2 class="text-3xl font-bold mb-4">Cypcona SMM Panel</h2>
+                            <p class="text-text-dim mb-6">A high-performance social media marketing panel built to
+                                automate account boosting. Features multi-API integration and secure transaction
+                                processing.</p>
+                            <div class="flex flex-wrap gap-2 mb-8">
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs">Web
+                                    App</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs">API
+                                    Automation</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs">Live
+                                    Preview</span>
+                            </div>
+                            <a href="https://cypconasmm.web.app/" target="_blank" class="btn-premium">View Live Site <i
+                                    class="fas fa-external-link-alt text-xs"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Trading Bot -->
+                    <div class="premium-card reveal">
+                        <div class="embed-container">
+                            <div class="device-dots">
+                                <div class="dot dot-r"></div>
+                                <div class="dot dot-y"></div>
+                                <div class="dot dot-g"></div>
+                            </div>
+                            <iframe src="https://equinoxedges.com/" title="Equinox Edges Preview"></iframe>
+                        </div>
+                        <div class="p-8">
+                            <h2 class="text-3xl font-bold mb-4">Equinox Edges</h2>
+                            <p class="text-text-dim mb-6">Advanced algorithmic trading system integrated with MT5. Built
+                                using Python and MQL5 to execute strategies with precision and minimal latency.</p>
+                            <div class="flex flex-wrap gap-2 mb-8">
+                                <span
+                                    class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs">Python</span>
+                                <span
+                                    class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs">MQL5</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs">Live
+                                    Preview</span>
+                            </div>
+                            <a href="https://equinoxedges.com/" target="_blank" class="btn-premium">View Live Site <i
+                                    class="fas fa-external-link-alt text-xs"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Niels Academy -->
+                    <div class="premium-card reveal col-span-full">
+                        <div class="p-10">
+                            <div class="flex flex-col md:flex-row justify-between mb-8 items-start md:items-center">
+                                <div>
+                                    <h2 class="text-4xl font-bold mb-2">Niels Academy</h2>
+                                    <p class="text-indigo-400 font-bold">Senior Backend Engineer (Algorithmic Trading)
+                                    </p>
+                                </div>
+                                <p class="text-text-dim font-mono mt-4 md:mt-0">Sep 2025 - Present</p>
+                            </div>
+                            <blockquote class="italic text-lg text-text-dim border-l-4 border-indigo-500 pl-6 mb-8">
+                                "As a natural problem solver, I was brought in to architect the core engine for
+                                proprietary trading strategies that required absolute precision and zero-latency
+                                execution."
+                            </blockquote>
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <div class="challenge-box">
+                                    <h4 class="font-bold text-white mb-2">Key Achievement</h4>
+                                    <p class="text-sm text-text-dim">Built high-performance trading bots using Node.js
+                                        for strategy logic and Python for automated broker execution.</p>
+                                </div>
+                                <div class="challenge-box">
+                                    <h4 class="font-bold text-white mb-2">Infrastructure</h4>
+                                    <p class="text-sm text-text-dim">Spearheaded remote-first infrastructure deployment,
+                                        ensuring 99.9% uptime for live trading environments.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gold AI Mento -->
+                    <div class="premium-card reveal">
+                        <div class="p-8">
+                            <h2 class="text-3xl font-bold mb-2">Gold AI Mento</h2>
+                            <p class="text-indigo-400 text-sm font-bold mb-6">System Architect & Founder | 2025</p>
+                            <div class="challenge-box">
+                                <p class="text-xs uppercase tracking-widest text-text-dim mb-1">The Challenge</p>
+                                <p class="text-white">Ingesting real-time market data without bottlenecking the AI
+                                    signal analyzer.</p>
+                            </div>
+                            <div class="challenge-box"
+                                style="border-left-color: #27c93f; background: rgba(39, 201, 63, 0.05);">
+                                <p class="text-xs uppercase tracking-widest text-text-dim mb-1">The Pro-Active Solution
+                                </p>
+                                <p class="text-white">Implemented a custom MongoDB aggregation pipeline paired with
+                                    Node.js event-driven workers, reducing latency by 40%.</p>
+                            </div>
+                            <div class="mt-6 flex items-center justify-between">
+                                <span class="text-green-400 font-bold text-sm">+5 Premium Subscribers (Month 1)</span>
+                                <span class="btn-premium py-2 px-4 text-xs cursor-not-allowed opacity-50">VIEW
+                                    CORE_SYSTEM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Seat Vault -->
+                    <div class="premium-card reveal">
+                        <div class="p-8">
+                            <h2 class="text-3xl font-bold mb-2">Seat Vault</h2>
+                            <p class="text-indigo-400 text-sm font-bold mb-6">Full Stack Lead (Next.js / TypeScript) |
+                                2025</p>
+                            <div class="challenge-box">
+                                <p class="text-xs uppercase tracking-widest text-text-dim mb-1">The Challenge</p>
+                                <p class="text-white">Handling high-concurrency traffic during flash ticket sales on the
+                                    secondary market.</p>
+                            </div>
+                            <div class="challenge-box"
+                                style="border-left-color: #ffbd2e; background: rgba(255, 189, 46, 0.05);">
+                                <p class="text-xs uppercase tracking-widest text-text-dim mb-1">The Pro-Active Solution
+                                </p>
+                                <p class="text-white">Pivoted to Next.js Edge Functions and TypeScript-defined
+                                    interfaces for high-speed delivery and type safety.</p>
+                            </div>
+                            <div class="mt-6 flex items-center justify-between">
+                                <span class="text-yellow-400 font-bold text-sm">Flash-Scale Ready</span>
+                                <span class="btn-premium py-2 px-4 text-xs cursor-not-allowed opacity-50">VIEW
+                                    PROJECT</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FX Copilot Pro -->
+                    <div class="premium-card reveal col-span-full">
+                        <div class="p-10">
+                            <h2 class="text-4xl font-bold mb-2">FX Copilot Pro</h2>
+                            <p class="text-indigo-400 font-bold mb-8 text-xl">Lead Developer (Firebase / AI) | 2025</p>
+                            <div class="grid md:grid-cols-2 gap-12">
+                                <div>
+                                    <div class="challenge-box">
+                                        <p class="text-xs uppercase tracking-widest text-text-dim mb-1">The Challenge
+                                        </p>
+                                        <p class="text-lg text-white">Complex multi-path querying in Firebase for
+                                            real-time chart analysis failed to deliver throughput.</p>
+                                    </div>
+                                    <div class="flex flex-wrap gap-2 mt-4">
+                                        <span
+                                            class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-xs">Firebase</span>
+                                        <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-xs">AI
+                                            Logic</span>
+                                        <span
+                                            class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-xs">Data
+                                            Normalization</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="challenge-box"
+                                        style="border-left-color: #ff5f56; background: rgba(255, 95, 86, 0.05);">
+                                        <p class="text-xs uppercase tracking-widest text-text-dim mb-1">The Pro-Active
+                                            Solution</p>
+                                        <p class="text-text-dim">Researched and implemented an advanced data indexing
+                                            strategy that optimized chart scanning, enabling instantaneous analysis
+                                            across multiple pairs.</p>
+                                    </div>
+                                    <button class="w-full btn-premium justify-center mt-4">VIEW PROJECT <i
+                                            class="fas fa-arrow-right ml-2 text-xs"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="section-padding bg-indigo-600/5">
+            <div class="max-w-4xl mx-auto px-6 text-center">
+                <h2 class="text-4xl font-bold mb-8">Have a vision for your next project?</h2>
+                <p class="text-xl text-text-dim mb-12">I specialize in turning complex ideas into high-performance
+                    digital realities.</p>
+                <button onclick="openContact()" class="btn-premium py-4 px-10 text-xl">Start a Project</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-black py-20 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p class="text-text-dim uppercase tracking-widest text-xs">© 2025 Macpherson Iyeritufu. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Contact Modal -->
+    <div id="contact-modal"
+        style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:2000; align-items:center; justify-content:center; backdrop-filter:blur(8px);"
+        onclick="closeContact()">
+        <div class="bg-card w-full max-w-md p-10 rounded-3xl border border-white/5 mx-4"
+            onclick="event.stopPropagation()" style="background:#0d0d0f; border:1px solid rgba(255,255,255,0.05);">
+            <h3 class="text-2xl font-bold mb-8">Establish Connection</h3>
+            <div class="space-y-4">
+                <a href="https://wa.me/2349047421943" target="_blank"
+                    class="flex items-center gap-4 p-4 rounded-xl border border-white/5 hover:border-indigo-500 transition">
+                    <i class="fab fa-whatsapp text-2xl text-green-500"></i>
+                    <div>
+                        <p class="font-bold">WhatsApp</p>
+                        <p class="text-xs text-text-dim">+234 904 742 1943</p>
+                    </div>
+                </a>
+                <a href="https://t.me/Mack_4pf" target="_blank"
+                    class="flex items-center gap-4 p-4 rounded-xl border border-white/5 hover:border-indigo-500 transition">
+                    <i class="fab fa-telegram text-2xl text-blue-500"></i>
+                    <div>
+                        <p class="font-bold">Telegram</p>
+                        <p class="text-xs text-text-dim">@Mack_4pf</p>
+                    </div>
+                </a>
+            </div>
+            <button onclick="closeContact()"
+                class="w-full mt-8 text-sm text-text-dim hover:text-white transition">Close</button>
+        </div>
+    </div>
+
+    <script>
+        ScrollReveal().reveal('.reveal', { delay: 200, distance: '50px', origin: 'bottom', opacity: 0 });
+
+        // --- Mobile Menu Toggle ---
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('active');
+            document.getElementById('menu-overlay').classList.toggle('active');
+            if (document.getElementById('mobile-menu').classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function openContact() { document.getElementById('contact-modal').style.display = 'flex'; }
+        function closeContact() { document.getElementById('contact-modal').style.display = 'none'; }
+    </script>
+</body>
+
+</html>
